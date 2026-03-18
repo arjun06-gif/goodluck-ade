@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ade</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg, #a8edea, #fed6e3, #d4fc79, #96e6a1);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    max-width: 420px;
+    text-align: center;
+    animation: fadeIn 1.5s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* jalan bergerak */
+.road {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    height: 100%;
+    background: repeating-linear-gradient(
+        to bottom,
+        #999,
+        #999 10px,
+        transparent 10px,
+        transparent 20px
+    );
+    transform: translateX(-50%);
+    animation: moveRoad 1s linear infinite;
+    opacity: 0.4;
+}
+
+@keyframes moveRoad {
+    from {background-position-y: 0;}
+    to {background-position-y: 20px;}
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+.typing {
+    border-right: 2px solid #333;
+    white-space: nowrap;
+    overflow: hidden;
+    display: inline-block;
+    animation: typing 2s steps(12), blink 0.6s infinite alternate;
+}
+
+@keyframes typing {
+    from {width: 0;}
+    to {width: 180px;}
+}
+
+@keyframes blink {
+    from {border-color: transparent;}
+    to {border-color: #333;}
+}
+
+p {
+    color: #555;
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    background: #6c8cff;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #4a6cff;
+}
+
+#message {
+    margin-top: 20px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.6s ease;
+    display: none;
+}
+
+.show {
+    display: block !important;
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="road"></div>
+
+    <h1><span class="typing">Good Luck, Ade</span></h1>
+    <p>This is not the end, just a new road ahead.</p>
+
+    <button id="btn" onclick="showMessage()">Next Step</button>
+
+    <div id="message">
+        <p>
+        Keep walking your path, even when it’s uncertain. <br><br>
+        Every step you take leads you somewhere better. <br><br>
+        You’re not leaving, you’re just moving forward.
+        </p>
+    </div>
+</div>
+
+<script>
+function showMessage() {
+    let msg = document.getElementById("message");
+    msg.classList.add("show");
+
+    let btn = document.getElementById("btn");
+    btn.innerText = "Keep Going";
+}
+</script>
+
+</body>
+</html>
